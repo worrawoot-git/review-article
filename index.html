@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมินบทความวิจัย</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .comment-group {
+            margin: 15px 0;
+            border: 1px dashed #ccc;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .add-comment {
+            margin-top: 10px;
+            padding: 5px 10px;
+        }
+        .extra-comment {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            position: relative;
+        }
+        .button-group {
+            margin-top: 10px;
+            display: flex;
+            gap: 5px;
+        }
+        .btn-delete {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-delete:hover {
+            background-color: #ff5252;
+        }
+    </style>
+</head>
+<body>
+
+<h1>แบบประเมินบทความวิจัย</h1>
+
+<form id="evaluationForm">
+    <!-- ข้อมูลทั่วไป -->
+    <div class="form-group">
+        <label for="authorName">ชื่อผู้เขียน:</label>
+        <input type="text" id="authorName">
+    </div>
+
+    <div class="form-group">
+        <label for="articleTitle">ชื่อบทความ:</label>
+        <input type="text" id="articleTitle">
+    </div>
+
+    <div class="form-group">
+        <label for="articleType">ประเภทบทความ:</label>
+        <select id="articleType">
+            <option value="research">บทความวิจัย</option>
+            <option value="academic">บทความวิชาการ</option>
+            <option value="other">อื่นๆ</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="evaluationDate">วันเดือนปีที่ประเมิน:</label>
+        <input type="date" id="evaluationDate">
+    </div>
+
+    <div class="form-group">
+        <label>ผู้ประเมิน:</label>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <input type="text" id="evaluatorName" style="flex: 1;">
+            <button type="button" id="toggleEvaluator" style="padding: 8px 15px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; min-width: 120px;">👁️ ให้เห็น</button>
+        </div>
+    </div>
+
+    <!-- หัวข้อการประเมิน -->
+    <h2>หัวข้อการประเมิน</h2>
+    <div class="evaluation-section" id="evaluationSections">
+        <div class="comment-group">
+            <label>ชื่อเรื่อง:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>บทคัดย่อและคำสำคัญ:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>บทนำ:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>การทบทวนวรรณกรรม:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>วัตถุประสงค์การศึกษา:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>วิธีการศึกษา:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>กรอบแนวคิดในการวิจัย:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>ผลการศึกษา:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>การอภิปรายผลการศึกษา:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>สรุปผลการศึกษา:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>ข้อเสนอแนะ:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>การนำผลการวิจัยไปใช้:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+        <div class="comment-group">
+            <label>การอ้างอิง:</label>
+            <textarea></textarea>
+            <label>เลขหน้า:</label>
+            <input type="number" min="1">
+            <div class="button-group">
+                <button type="button" class="add-comment">+ เพิ่มเติม</button>
+                <button type="button" class="delete-group btn-delete">ลบกล่อง</button>
+            </div>
+            <div class="extra-comments-container"></div>
+        </div>
+    </div>
+
+    <!-- ปุ่มควบคุม -->
+    <div>
+        <button type="submit" onclick="saveForm(event)">บันทึกข้อมูล</button>
+        <button type="button" onclick="previewForm()">นำเสนอข้อมูลในรูปแบบตารางเว็บ</button>
+        <button type="button" onclick="downloadWord()">ดาวน์โหลดตารางเว็บ (MS Word)</button>
+        <button type="button" onclick="downloadExcel()">ดาวน์โหลดตารางเว็บ (Excel)</button>
+        <button type="reset" onclick="resetForm()">รีเซ็ตข้อมูล</button>
+    </div>
+</form>
+
+<script>
+    // ตัวแปรสำหรับเก็บสถานะการแสดง/ซ่อนผู้ประเมิน
+    let showEvaluator = true;
+    
+    // ฟังก์ชันเพื่อเพิ่ม event listeners ให้กับปุ่ม
+    function attachEventListeners() {
+        // จัดการปุ่มแสดง/ซ่อนผู้ประเมิน
+        const toggleBtn = document.getElementById('toggleEvaluator');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                showEvaluator = !showEvaluator;
+                if (showEvaluator) {
+                    toggleBtn.style.backgroundColor = '#4CAF50';
+                    toggleBtn.textContent = '👁️ ให้เห็น';
+                } else {
+                    toggleBtn.style.backgroundColor = '#ff9800';
+                    toggleBtn.textContent = '👁️‍🗨️ ไม่ให้เห็น';
+                }
+            });
+        }
+        
+        // จัดการปุ่ม + เพื่อเพิ่มช่องคอมเมนท์
+        document.querySelectorAll('.add-comment').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const commentGroup = this.closest('.comment-group');
+                const containerDiv = commentGroup.querySelector('.extra-comments-container');
+                
+                // สร้างช่องข้อมูลใหม่
+                const newCommentDiv = document.createElement('div');
+                newCommentDiv.className = 'extra-comment';
+                newCommentDiv.innerHTML = `
+                    <label>ข้อเสนอแนะเพิ่มเติม:</label>
+                    <textarea></textarea>
+                    <label>เลขหน้า:</label>
+                    <input type="number" min="1">
+                    <div style="margin-top: 5px;">
+                        <button type="button" class="remove-comment btn-delete">ลบข้อเสนอแนะนี้</button>
+                    </div>
+                `;
+                
+                containerDiv.appendChild(newCommentDiv);
+                
+                // เพิ่ม event listener สำหรับปุ่มลบ
+                newCommentDiv.querySelector('.remove-comment').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    newCommentDiv.remove();
+                });
+            });
+        });
+
+        // จัดการปุ่มลบกล่อง
+        document.querySelectorAll('.delete-group').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const commentGroup = this.closest('.comment-group');
+                if (confirm('คุณแน่ใจว่าต้องการลบกล่องนี้?')) {
+                    commentGroup.remove();
+                }
+            });
+        });
+    }
+
+    // เรียกใช้ฟังก์ชันตั้งแต่เริ่ม
+    attachEventListeners();
+
+    // ฟังก์ชันสำหรับบันทึกข้อมูล
+    function saveForm(event) {
+        event.preventDefault();
+        
+        // เก็บข้อมูลทั้งหมด
+        const formData = {
+            authorName: document.getElementById('authorName').value,
+            articleTitle: document.getElementById('articleTitle').value,
+            articleType: document.getElementById('articleType').value,
+            evaluationDate: document.getElementById('evaluationDate').value,
+            evaluatorName: document.getElementById('evaluatorName').value,
+            showEvaluator: showEvaluator,
+            timestamp: new Date().toLocaleString('th-TH'),
+            comments: []
+        };
+        
+        // เก็บข้อมูลจากทุกช่องความเห็น
+        document.querySelectorAll('.comment-group').forEach(group => {
+            const labels = group.querySelectorAll('label');
+            const label = labels[0] ? labels[0].textContent : 'ไม่มีชื่อ';
+            const textarea = group.querySelector('textarea');
+            const pageNumber = group.querySelector('input[type="number"]');
+            
+            formData.comments.push({
+                section: label,
+                comment: textarea ? textarea.value : '',
+                page: pageNumber ? pageNumber.value : ''
+            });
+        });
+        
+        localStorage.setItem('evaluationFormData', JSON.stringify(formData));
+        alert('✓ บันทึกข้อมูลเรียบร้อยแล้ว!\n\nชื่อบทความ: ' + (formData.articleTitle || 'ไม่มีข้อมูล') + 
+              '\nผู้ประเมิน: ' + (showEvaluator ? (formData.evaluatorName || 'ไม่มีข้อมูล') : '[ไม่แสดง]') + 
+              '\nวันที่บันทึก: ' + formData.timestamp);
+    }
+
+    // ฟังก์ชันสำหรับดูตัวอย่าง
+    function previewForm() {
+        const authorName = document.getElementById('authorName').value || 'ไม่มีข้อมูล';
+        const articleTitle = document.getElementById('articleTitle').value || 'ไม่มีข้อมูล';
+        const evaluatorName = showEvaluator ? (document.getElementById('evaluatorName').value || 'ไม่มีข้อมูล') : '[ไม่แสดงผู้ประเมิน]';
+        const evaluationDate = document.getElementById('evaluationDate').value || 'ไม่มีข้อมูล';
+        const articleType = document.getElementById('articleType').value || 'ไม่มีข้อมูล';
+        
+        // สร้าง modal
+        const modal = document.createElement('div');
+        modal.id = 'previewModal';
+        modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        `;
+        
+        let tableRows = '';
+        document.querySelectorAll('.comment-group').forEach(group => {
+            const labels = group.querySelectorAll('label');
+            const label = labels[0] ? labels[0].textContent : 'ไม่มีชื่อ';
+            const textareas = group.querySelectorAll('textarea');
+            
+            // เพิ่มข้อเสนอแนะหลัก
+            if (textareas[0]) {
+                const pageInputs = group.querySelectorAll('input[type="number"]');
+                const comment = textareas[0].value || '-';
+                const page = pageInputs[0] ? (pageInputs[0].value || '-') : '-';
+                
+                tableRows += `
+                    <tr>
+                        <td><strong>${label}</strong></td>
+                        <td>${comment}</td>
+                        <td>${page}</td>
+                    </tr>
+                `;
+                
+                // เพิ่มข้อเสนอแนะเพิ่มเติม
+                for (let i = 1; i < textareas.length; i++) {
+                    const extraComment = textareas[i].value || '-';
+                    const extraPage = pageInputs[i] ? (pageInputs[i].value || '-') : '-';
+                    tableRows += `
+                        <tr>
+                            <td><em>(เพิ่มเติม)</em></td>
+                            <td>${extraComment}</td>
+                            <td>${extraPage}</td>
+                        </tr>
+                    `;
+                }
+            }
+        });
+        
+        let generalInfoTable = `
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #ddd;"><strong>ชื่อผู้เขียน</strong></td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">${authorName}</td>
+                        </tr>
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 12px; border: 1px solid #ddd;"><strong>ชื่อบทความ</strong></td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">${articleTitle}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #ddd;"><strong>ประเภทบทความ</strong></td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">${articleType === 'research' ? 'บทความวิจัย' : articleType === 'academic' ? 'บทความวิชาการ' : 'อื่นๆ'}</td>
+                        </tr>
+        `;
+        
+        if (showEvaluator) {
+            generalInfoTable += `
+                        <tr style="background-color: #f9f9f9;">
+                            <td style="padding: 12px; border: 1px solid #ddd;"><strong>ผู้ประเมิน</strong></td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">${evaluatorName}</td>
+                        </tr>
+            `;
+        }
+        
+        generalInfoTable += `
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #ddd;"><strong>วันที่ประเมิน</strong></td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">${evaluationDate}</td>
+                        </tr>
+        `;
+        
+        modal.innerHTML = `
+            <div style="background-color: white; padding: 30px; border-radius: 10px; width: 90%; max-width: 1000px; max-height: 90vh; overflow-y: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h1 style="margin: 0; color: #333; border-bottom: 3px solid #4CAF50; padding-bottom: 10px; flex: 1;">📄 ตัวอย่างการนำเสนอข้อมูล</h1>
+                    <button onclick="document.getElementById('previewModal').remove()" style="background-color: #ff6b6b; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-size: 16px;">✕ ปิด</button>
+                </div>
+                
+                <div style="background-color: #e8f5e9; padding: 15px; border-radius: 5px; border-left: 4px solid #4CAF50; margin: 20px 0;">
+                    <h3 style="margin-top: 0;">📋 ข้อมูลทั่วไป</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+                        <tr style="background-color: #4CAF50; color: white;">
+                            <th style="padding: 12px; border: 1px solid #ddd; text-align: left;">รายการ</th>
+                            <th style="padding: 12px; border: 1px solid #ddd; text-align: left;">ข้อมูล</th>
+                        </tr>
+                        ${generalInfoTable}
+                    </table>
+                </div>
+
+                <h3 style="color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 10px;">📝 ข้อเสนอแนะตามหัวข้อการประเมิน</h3>
+                <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+                    <tr style="background-color: #4CAF50; color: white;">
+                        <th style="padding: 12px; border: 1px solid #ddd; text-align: left; width: 30%;">หัวข้อ</th>
+                        <th style="padding: 12px; border: 1px solid #ddd; text-align: left; width: 60%;">ข้อเสนอแนะ</th>
+                        <th style="padding: 12px; border: 1px solid #ddd; text-align: center; width: 10%;">หน้า</th>
+                    </tr>
+                    ${tableRows}
+                </table>
+                
+                <div style="text-align: right; color: #999; margin-top: 20px; font-size: 12px;">
+                    <p>✓ สร้างรายงานเมื่อ: ${new Date().toLocaleString('th-TH')}</p>
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+    }
+
+    // ฟังก์ชันสำหรับดาวน์โหลด Word
+    function downloadWord() {
+        const authorName = document.getElementById('authorName').value || 'ไม่มีข้อมูล';
+        const articleTitle = document.getElementById('articleTitle').value || 'ไม่มีข้อมูล';
+        const evaluatorName = showEvaluator ? (document.getElementById('evaluatorName').value || 'ไม่มีข้อมูล') : '';
+        const evaluationDate = document.getElementById('evaluationDate').value || 'ไม่มีข้อมูล';
+        const articleType = document.getElementById('articleType').value || 'ไม่มีข้อมูล';
+        
+        // สร้าง HTML content สำหรับ Word
+        let commentRows = '';
+        document.querySelectorAll('.comment-group').forEach(group => {
+            const labels = group.querySelectorAll('label');
+            const label = labels[0] ? labels[0].textContent : 'ไม่มีชื่อ';
+            const textareas = group.querySelectorAll('textarea');
+            
+            // เพิ่มข้อเสนอแนะหลัก
+            if (textareas[0]) {
+                const pageInputs = group.querySelectorAll('input[type="number"]');
+                const comment = textareas[0].value || '-';
+                const page = pageInputs[0] ? (pageInputs[0].value || '-') : '-';
+                
+                commentRows += `
+                    <tr>
+                        <td style="border: 1px solid #000; padding: 8px;"><strong>${label}</strong></td>
+                        <td style="border: 1px solid #000; padding: 8px;">${comment}</td>
+                        <td style="border: 1px solid #000; padding: 8px; text-align: center;">${page}</td>
+                    </tr>
+                `;
+                
+                // เพิ่มข้อเสนอแนะเพิ่มเติม
+                for (let i = 1; i < textareas.length; i++) {
+                    const extraComment = textareas[i].value || '-';
+                    const extraPage = pageInputs[i] ? (pageInputs[i].value || '-') : '-';
+                    commentRows += `
+                        <tr>
+                            <td style="border: 1px solid #000; padding: 8px;"><em>(เพิ่มเติม)</em></td>
+                            <td style="border: 1px solid #000; padding: 8px;">${extraComment}</td>
+                            <td style="border: 1px solid #000; padding: 8px; text-align: center;">${extraPage}</td>
+                        </tr>
+                    `;
+                }
+            }
+        });
+        
+        const htmlContent = `
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <style>
+                body { 
+                    font-family: 'Cordia New', 'TH Sarabun New', Arial; 
+                    margin: 20px;
+                }
+                h1 { 
+                    text-align: center; 
+                    color: #000;
+                    border-bottom: 3px solid #4CAF50;
+                    padding-bottom: 10px;
+                }
+                h2 {
+                    color: #333;
+                    border-bottom: 2px solid #4CAF50;
+                    padding-bottom: 8px;
+                    margin-top: 20px;
+                }
+                table { 
+                    border-collapse: collapse; 
+                    width: 100%; 
+                    margin: 15px 0;
+                }
+                th {
+                    background-color: #4CAF50;
+                    color: white;
+                    border: 1px solid #000;
+                    padding: 10px;
+                    text-align: left;
+                }
+                td { 
+                    border: 1px solid #000; 
+                    padding: 10px;
+                }
+                tr:nth-child(even) {
+                    background-color: #f9f9f9;
+                }
+                .info-section {
+                    background-color: #e8f5e9;
+                    padding: 15px;
+                    border-left: 4px solid #4CAF50;
+                    margin: 15px 0;
+                }
+                .timestamp {
+                    text-align: right;
+                    color: #666;
+                    margin-top: 30px;
+                    font-size: 11px;
+                }
+            </style>
+        </head>
+        <body>
+            <h1>📄 แบบประเมินบทความวิจัย</h1>
+            
+            <div class="info-section">
+                <h2>📋 ข้อมูลทั่วไป</h2>
+                <table>
+                    <tr>
+                        <th>รายการ</th>
+                        <th>ข้อมูล</th>
+                    </tr>
+                    <tr>
+                        <td><strong>ชื่อผู้เขียน</strong></td>
+                        <td>${authorName}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ชื่อบทความ</strong></td>
+                        <td>${articleTitle}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ประเภทบทความ</strong></td>
+                        <td>${articleType === 'research' ? 'บทความวิจัย' : articleType === 'academic' ? 'บทความวิชาการ' : 'อื่นๆ'}</td>
+                    </tr>
+                    ${showEvaluator ? `<tr><td><strong>ผู้ประเมิน</strong></td><td>${evaluatorName}</td></tr>` : ''}
+                    <tr>
+                        <td><strong>วันที่ประเมิน</strong></td>
+                        <td>${evaluationDate}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h2>📝 ข้อเสนอแนะตามหัวข้อการประเมิน</h2>
+            <table>
+                <tr>
+                    <th style="width: 30%;">หัวข้อ</th>
+                    <th style="width: 60%;">ข้อเสนอแนะ</th>
+                    <th style="width: 10%; text-align: center;">หน้า</th>
+                </tr>
+                ${commentRows}
+            </table>
+            
+            <div class="timestamp">
+                <p>✓ สร้างรายงานเมื่อ: ${new Date().toLocaleString('th-TH')}</p>
+            </div>
+        </body>
+        </html>`;
+        
+        // สร้าง Blob และ download
+        const blob = new Blob([htmlContent], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'evaluation_form_' + new Date().getTime() + '.doc';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        alert('✓ ดาวน์โหลดไฟล์ MS Word สำเร็จ!');
+    }
+
+    // ฟังก์ชันสำหรับดาวน์โหลด Excel
+    function downloadExcel() {
+        const authorName = document.getElementById('authorName').value || 'ไม่มีข้อมูล';
+        const articleTitle = document.getElementById('articleTitle').value || 'ไม่มีข้อมูล';
+        const evaluatorName = showEvaluator ? (document.getElementById('evaluatorName').value || 'ไม่มีข้อมูล') : '';
+        const evaluationDate = document.getElementById('evaluationDate').value || 'ไม่มีข้อมูล';
+        const articleType = document.getElementById('articleType').value || 'ไม่มีข้อมูล';
+        
+        let csvContent = '\uFEFF'; // BOM for UTF-8
+        
+        // ส่วนหัวของรายงาน
+        csvContent += 'แบบประเมินบทความวิจัย\n\n';
+        
+        // ข้อมูลทั่วไป
+        csvContent += 'ข้อมูลทั่วไป\n';
+        csvContent += 'รายการ,ข้อมูล\n';
+        csvContent += '"ชื่อผู้เขียน","' + (authorName || '-') + '"\n';
+        csvContent += '"ชื่อบทความ","' + (articleTitle || '-') + '"\n';
+        csvContent += '"ประเภทบทความ","' + (articleType === 'research' ? 'บทความวิจัย' : articleType === 'academic' ? 'บทความวิชาการ' : 'อื่นๆ') + '"\n';
+        if (showEvaluator) {
+            csvContent += '"ผู้ประเมิน","' + (evaluatorName || '-') + '"\n';
+        }
+        csvContent += '"วันที่ประเมิน","' + (evaluationDate || '-') + '"\n\n';
+        
+        // ข้อเสนอแนะตามหัวข้อการประเมิน
+        csvContent += 'ข้อเสนอแนะตามหัวข้อการประเมิน\n';
+        csvContent += '"หัวข้อ","ข้อเสนอแนะ","หน้า"\n';
+        
+        document.querySelectorAll('.comment-group').forEach(group => {
+            const labels = group.querySelectorAll('label');
+            const label = labels[0] ? labels[0].textContent : 'ไม่มีชื่อ';
+            const textareas = group.querySelectorAll('textarea');
+            
+            // เพิ่มข้อเสนอแนะหลัก
+            if (textareas[0]) {
+                const pageInputs = group.querySelectorAll('input[type="number"]');
+                let comment = textareas[0].value || '';
+                comment = comment.replace(/"/g, '""').replace(/\n/g, ' ');
+                const page = pageInputs[0] ? (pageInputs[0].value || '-') : '-';
+                
+                csvContent += `"${label}","${comment}","${page}"\n`;
+                
+                // เพิ่มข้อเสนอแนะเพิ่มเติม
+                for (let i = 1; i < textareas.length; i++) {
+                    let extraComment = textareas[i].value || '';
+                    extraComment = extraComment.replace(/"/g, '""').replace(/\n/g, ' ');
+                    const extraPage = pageInputs[i] ? (pageInputs[i].value || '-') : '-';
+                    csvContent += `"(เพิ่มเติม)","${extraComment}","${extraPage}"\n`;
+                }
+            }
+        });
+        
+        csvContent += '\n,"สร้างรายงานเมื่อ: ' + new Date().toLocaleString('th-TH') + '",\n';
+        
+        // สร้าง Blob และ download
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'evaluation_form_' + new Date().getTime() + '.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+        
+        alert('✓ ดาวน์โหลดไฟล์ Excel สำเร็จ!');
+    }
+
+    // ฟังก์ชันสำหรับรีเซ็ตข้อมูล
+    function resetForm() {
+        if (confirm('คุณแน่ใจว่าต้องการลบข้อมูลทั้งหมดและเริ่มใหม่?')) {
+            document.getElementById('evaluationForm').reset();
+            localStorage.removeItem('evaluationFormData');
+            alert('✓ รีเซ็ตข้อมูลเรียบร้อยแล้ว!');
+        }
+    }
+</script>
+
+</body>
+</html>
